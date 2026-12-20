@@ -1,0 +1,31 @@
+NutricnaKalkulacka/
+├── pom.xml                        # Maven + jediná závislosť: Gson (na čítanie/zápis JSON)
+├── data/
+│   ├── katalog_jedal.json         # Lokálna databáza slovenských jedál/surovín (na 100 g)
+│   ├── vlastne_jedla.json         # Jedlá pridané používateľom (aby sa neprepísal základ)
+│   ├── jedalnicky/                # Uložené denné jedálničky (napr. 2027-01-10.json)
+│   └── profil.json                # (voliteľné) Uložený profil používateľa
+├── docs/
+│   ├── class_diagram.mmd          # UML Class Diagram (Mermaid)
+│   ├── flowchart.mmd              # Vývojový diagram hodnotenia jedálnička (Mermaid)
+│   └── prezentacia.pdf            # Prezentácia (PDF / PPT)
+├── src/main/java/                 # Pri Maven projekte (pri čistom IntelliJ bez Mavenu len src/)
+│   ├── Main.java                  # Štart programu: načíta dáta, spustí KonzoloveMenu
+│   ├── model/
+│   │   ├── Pohlavie.java          # enum: MUZ, ZENA
+│   │   ├── UrovenAktivity.java    # enum: SEDAVY, LAHKA, STREDNA, VYSOKA, VELMI_VYSOKA
+│   │   ├── Jedlo.java             # nazov, kategoria, kcal, bielkoviny, tuky, uhlohydraty (+ vlaknina, cukry, sol)
+│   │   ├── PolozkaJedalnicka.java # jedlo + gramy (prepočíta živiny za dané množstvo)
+│   │   ├── Jedalnicek.java        # nazov/datum, List<PolozkaJedalnicka>, súčty kcal a makier
+│   │   ├── Osoba.java             # pohlavie, vek, aktivita (+ voliteľne vyska, hmotnost)
+│   │   ├── DennyCiel.java         # ideálne kcal, B, T, U v gramoch
+│   │   └── VysledokHodnotenia.java # porovnanie realita vs. cieľ, %, stav a odporúčanie
+│   ├── service/
+│   │   ├── KatalogJedal.java      # zoznam jedál, vyhľadávanie (bez diakritiky), filter kategórie, CRUD
+│   │   └── NutricnaKalkulacka.java# výpočet DennyCiel + vyhodnotenie Jedalnicek -> VysledokHodnotenia
+│   ├── io/
+│   │   └── JsonSuborManager.java  # load/save pre katalóg, vlastné jedlá, jedálničky a profil
+│   └── ui/
+│       ├── KonzoloveMenu.java     # textové menu, podmenu, stránkovanie a pekné tabuľky
+│       └── VstupValidator.java    # bezpečné načítanie čísel, textu, enumov (čiarka vs. bodka)
+└── README.md                      # Dokumentácia, návod na spustenie, Mermaid diagramy
