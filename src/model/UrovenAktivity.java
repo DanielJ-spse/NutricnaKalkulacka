@@ -1,1 +1,3 @@
+package model;
+
 // TODO: enum: SEDAVY, LAHKA, STREDNA, VYSOKA, VELMI_VYSOKA
