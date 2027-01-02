@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "nazov": "qurrito",
+    "kategoria": "fast food",
+    "kcal": 245.0,
+    "bielkoviny": 10.5,
+    "tuky": 9.5,
+    "uhlohydraty": 27.5,
+    "vlaknina": 3.5,
+    "cukry": 2.5,
+    "sol": 1.3
+  }
+]

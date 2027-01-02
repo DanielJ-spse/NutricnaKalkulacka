@@ -1,13 +1,14 @@
 import io.JsonSuborManager;
-import model.Jedlo;
-import java.util.List;
+import service.KatalogJedal;
+import ui.KonzoloveMenu;
+import ui.VstupValidator;
 
+import java.util.Scanner;
 
-// testovanie načítania jedál z JSON súboru
 public class Main {
     public static void main(String[] args) {
-        List<Jedlo> jedla = new JsonSuborManager().nacitajJedla(JsonSuborManager.KATALOG);
-        System.out.println("Načítaných jedál: " + jedla.size());
-        System.out.println(jedla.getFirst());
+        KatalogJedal katalog = new KatalogJedal(new JsonSuborManager());
+        VstupValidator vstup = new VstupValidator(new Scanner(System.in));
+        new KonzoloveMenu(katalog, vstup).spust();
     }
 }
